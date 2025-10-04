@@ -6,6 +6,8 @@ Uses [concurrently](https://www.npmjs.com/package/concurrently) to start Pocketb
 
 Simple setup for small-scale applications.
 
+Includes [astrobook](https://github.com/ocavue/astrobook).
+
 ## Setup
 
 1. Get the Pocketbase version defined in the Dockerfile, and save the pocketbase binary in the root of this project
