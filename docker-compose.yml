@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      dockerfile: ./Dockerfile
+      context: .
+    ports:
+      - "8090:8090"
+      - "4321:4321"
+    volumes:
+      - ./pb:/app/pb

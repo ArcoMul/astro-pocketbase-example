@@ -1,11 +1,18 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { type Listing, ListingSchema } from '../schemas/listing';
+import { pocketbase } from '../lib/pocketbase';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+export const prerender = false
+
+const items = await pocketbase.collection("listings").getFullList();
+const listings = ListingSchema.array().parse(items) as Listing[];
 ---
 
 <Layout>
-	<Welcome />
+  <h1>Listings</h1>
+  {listings.map((listing) => (
+    <h2>{listing.title}</h2>
+    <Fragment set:html={listing.description} />
+  ))}
 </Layout>
