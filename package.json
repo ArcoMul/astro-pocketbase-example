@@ -3,7 +3,9 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "concurrently './pocketbase serve' 'astro dev'",
+    "dev": "concurrently 'npm run pocketbase' 'astro dev'",
+    "start": "concurrently 'npm run pocketbase' 'node ./dist/server/entry.mjs'",
+    "pocketbase": "./pocketbase serve --dir ./pb/data --migrationsDir ./pb/migrations --http=0.0.0.0:8090",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
