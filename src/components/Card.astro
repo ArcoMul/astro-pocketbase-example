@@ -1,0 +1,19 @@
+---
+export interface Props {
+  border?: boolean;
+  title: string;
+  content?: string;
+}
+
+const { title, content, border } = Astro.props;
+---
+
+<div
+  style={[
+    "padding: 1rem",
+    border && "border-radius: 1rem; border: 1px solid red",
+  ].join(";")}
+>
+  <h2>{title}</h2>
+  {content && <Fragment set:html={content} />}
+</div>
