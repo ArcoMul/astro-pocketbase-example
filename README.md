@@ -1,6 +1,10 @@
 # Astro-Pocketbase
 
-Set-up to run an Astro service with Pocketbase as back-end in a single command and Docker container.
+Example on running Astro with Pocketbase as back-end in a single command / Docker container.
+
+Uses [concurrently](https://www.npmjs.com/package/concurrently) to start Pocketbase and Astro as concurrent processes, which both exit when either one exits.
+
+Simple setup for small-scale applications.
 
 ## Setup
 
