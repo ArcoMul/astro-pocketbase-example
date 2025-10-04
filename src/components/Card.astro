@@ -5,15 +5,10 @@ export interface Props {
   content?: string;
 }
 
-const { title, content, border } = Astro.props;
+const { title, content, border = true } = Astro.props;
 ---
 
-<div
-  style={[
-    "padding: 1rem",
-    border && "border-radius: 1rem; border: 1px solid red",
-  ].join(";")}
->
-  <h2>{title}</h2>
+<div class:list={["p-4", border && "border-1 rounded-md"]}>
+  <h2 class:list={["text-xl font-bold", content && "mb-2"]}>{title}</h2>
   {content && <Fragment set:html={content} />}
 </div>

@@ -1,18 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { type Listing, ListingSchema } from '../schemas/listing';
-import { pocketbase } from '../lib/pocketbase';
+import { type Listing, ListingSchema } from "../schemas/listing";
+import { pocketbase } from "../lib/pocketbase";
+import Card from "../components/Card.astro";
 
-export const prerender = false
+export const prerender = false;
 
 const items = await pocketbase.collection("listings").getFullList();
 const listings = ListingSchema.array().parse(items) as Listing[];
 ---
 
 <Layout>
-  <h1>Listings</h1>
-  {listings.map((listing) => (
-    <h2>{listing.title}</h2>
-    <Fragment set:html={listing.description} />
-  ))}
+  <h1 class="text-2xl font-bold mb-4">Listings</h1>
+  <div class="grid grid-cols-3 gap-4">
+    {
+      listings.map((listing) => (
+        <Card title={listing.title} content={listing.description} border />
+      ))
+    }
+  </div>
 </Layout>
